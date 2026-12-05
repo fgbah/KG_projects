@@ -37,10 +37,9 @@ Tech: Python, Anthropic SDK (Claude), structured JSON outputs. `agent.py` is the
 
 **[`01_NLP_Question_Answering/bert_qa_tuning.ipynb`](01_NLP_Question_Answering/bert_qa_tuning.ipynb)**: I fine-tuned DistilBERT to answer "How to …?" questions built from the skills in a grade-5 teacher's guide, finding the answer span in the guide's content.
 
-- Over successive training runs, evaluation accuracy rose from **52% to 95%** on 160 validation examples, scoring the predicted start and end of each answer separately.
-- The chart below is from the final run. It compares the predicted answer spans (top) with the actual ones (middle) for each example; in the combined view (bottom) they almost always line up.
+Across the four training runs saved in the notebook, validation accuracy rose from **52% to 95%**. Accuracy is measured on 160 validation examples: the model must point to where each answer starts and ends in the text, and the start and end are scored separately.
 
-![Predicted vs actual answer spans for the fine-tuned DistilBERT model](docs/images/qa_predicted_vs_actual.png)
+![Bar chart of validation accuracy by training run: 52%, 70%, 94%, 95%](docs/images/qa_accuracy_by_run.png)
 
 ## All projects
 
