@@ -1,0 +1,54 @@
+plan_research:
+  description: >
+    Decompose this GTM brief into 6 to 10 specific, researchable questions covering the market,
+    each named competitor, and buyer needs.
+
+    Product: {product_name}
+    Description: {product_description}
+    Target market: {target_market}
+    Known competitors: {competitor_domains}
+
+    Return ONLY a JSON array of question strings -- no markdown fences, no commentary.
+  expected_output: >
+    A JSON array of 6 to 10 question strings.
+
+research_findings:
+  description: >
+    Research these questions using your tools (web search, page fetch, SerpAPI). Return ONLY a
+    JSON array: [{{"question": str, "answer": str, "evidence_ids": ["E-xxxxxx", ...],
+    "status": "answered"|"insufficient_evidence"}}]. Every evidence_ids entry MUST be a real ID
+    returned by a tool call -- never invent URLs or IDs. If you cannot find a reliable answer, set
+    status to "insufficient_evidence".
+
+    Questions:
+    {questions}
+  expected_output: >
+    A JSON array of finding objects, one per question, each with question/answer/evidence_ids/status.
+
+analyst_synthesis:
+  description: >
+    Using ONLY the findings below (reuse existing evidence IDs, never invent new ones), produce in
+    Markdown: (1) a competitor comparison table, (2) a pricing matrix table, (3) a SWOT or 4P/7P
+    qualitative synthesis. End every factual claim with its evidence ID like [E-abc123]; tag any
+    necessary assumption as [Assumption] instead of inventing a citation.
+
+    Findings (JSON):
+    {findings_json}
+  expected_output: >
+    A Markdown document with a competitor table, a pricing matrix, and a qualitative synthesis,
+    every factual line ending in a real evidence ID or an [Assumption] tag.
+
+strategy_plan:
+  description: >
+    Using ONLY the competitor analysis below plus this brief, draft a structured GTM plan in
+    Markdown with these sections: ICPs, Value Proposition, Messaging, Channels, Launch Plan
+    (30-60-90 days). Reuse the analyst's evidence IDs like [E-abc123] for facts you restate; tag
+    every new strategic recommendation as [Assumption] rather than inventing a citation.
+
+    Brief: {product_name} -- {product_description}, targeting {target_market}.
+
+    Competitor analysis (Markdown):
+    {analysis_markdown}
+  expected_output: >
+    A Markdown GTM plan with ICPs, Value Proposition, Messaging, Channels and a 30-60-90 Launch
+    Plan, citing evidence IDs for reused facts and [Assumption] for new recommendations.

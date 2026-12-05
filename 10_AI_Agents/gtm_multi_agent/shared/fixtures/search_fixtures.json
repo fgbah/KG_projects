@@ -1,0 +1,30 @@
+{
+  "_note": "SYNTHETIC TEST FIXTURES. Only used when GTM_OFFLINE=1 (unit tests / dry runs). Never real research data.",
+  "queries": {
+    "pricing": [
+      {"title": "Otter.ai Pricing", "url": "https://otter.ai/pricing", "snippet": "[FIXTURE] Otter plans: Basic free, Pro $16.99 per user per month, Business $30 per user per month."},
+      {"title": "Fireflies.ai Pricing", "url": "https://fireflies.ai/pricing", "snippet": "[FIXTURE] Fireflies plans: Free, Pro $18 per seat per month, Business $29 per seat per month."},
+      {"title": "Fathom Pricing", "url": "https://fathom.video/pricing", "snippet": "[FIXTURE] Fathom plans: Free, Premium $19 per user per month, Team $29 per user per month."}
+    ],
+    "market": [
+      {"title": "AI meeting assistant market outlook", "url": "https://www.gartner.com/en/articles/ai-meeting-assistants", "snippet": "[FIXTURE] Analysts expect double-digit annual growth for AI meeting assistants through 2030."},
+      {"title": "Conversation intelligence buyers guide", "url": "https://www.g2.com/categories/conversation-intelligence", "snippet": "[FIXTURE] Buyers weigh transcription accuracy, CRM integrations and price."}
+    ],
+    "competitor": [
+      {"title": "Otter.ai - AI meeting notes", "url": "https://otter.ai/", "snippet": "[FIXTURE] Otter records, transcribes and summarizes meetings."},
+      {"title": "Fireflies.ai - AI notetaker", "url": "https://fireflies.ai/", "snippet": "[FIXTURE] Fireflies joins meetings, transcribes and integrates with CRMs."},
+      {"title": "Best AI meeting assistants compared", "url": "https://techcrunch.com/ai-meeting-assistants-compared", "snippet": "[FIXTURE] A comparison of leading AI meeting assistants for sales teams."}
+    ]
+  },
+  "default": [
+    {"title": "Otter.ai - AI meeting notes", "url": "https://otter.ai/", "snippet": "[FIXTURE] Otter records, transcribes and summarizes meetings."},
+    {"title": "Best AI meeting assistants compared", "url": "https://techcrunch.com/ai-meeting-assistants-compared", "snippet": "[FIXTURE] A comparison of leading AI meeting assistants for sales teams."}
+  ],
+  "pages": {
+    "https://otter.ai/pricing": {"title": "Otter.ai Pricing", "text": "[FIXTURE] Otter.ai pricing. Basic: $0 forever, 300 monthly transcription minutes. Pro: $16.99 per user per month, 1,200 monthly minutes. Business: $30 per user per month, 6,000 monthly minutes. Enterprise: custom pricing."},
+    "https://fireflies.ai/pricing": {"title": "Fireflies.ai Pricing", "text": "[FIXTURE] Fireflies pricing. Free: $0, limited storage. Pro: $18 per seat per month. Business: $29 per seat per month with conversation intelligence. Enterprise: $39 per seat per month."},
+    "https://fathom.video/pricing": {"title": "Fathom Pricing", "text": "[FIXTURE] Fathom pricing. Free: $0 unlimited recordings. Premium: $19 per user per month. Team Edition: $29 per user per month. Business: $39 per user per month."},
+    "https://otter.ai": {"title": "Otter.ai", "text": "[FIXTURE] Otter.ai is an AI meeting assistant that transcribes meetings in real time, generates summaries and action items, and integrates with Zoom, Google Meet and Microsoft Teams."},
+    "https://techcrunch.com/ai-meeting-assistants-compared": {"title": "Best AI meeting assistants compared", "text": "[FIXTURE] Sales teams adopt AI meeting assistants to automate note-taking and CRM updates. Buyers compare transcription accuracy, integrations and price. Pricing usually ranges from free tiers to about $30 per user per month."}
+  }
+}

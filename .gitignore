@@ -7,3 +7,5 @@ venv/
 config.py
 *.whl
 .DS_Store
+.pytest_cache/
+faiss_medical_index/
