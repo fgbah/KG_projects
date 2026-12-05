@@ -6,7 +6,7 @@ This folder contains projects focused on generating text embeddings and computin
 
 ### Embedding Generation
 - **bert_sentence_embeddings.ipynb** - Generate sentence-level embeddings using BERT
-- **embeddings_generator.ipynb** - General embedding generation framework
+- **generate_embeddings.py** - Command-line script that embeds text and PDF files with sentence-transformers
 - **embeddings_batch_generator.ipynb** - Historical embeddings generator with timestamp
 
 ### Similarity Analysis
