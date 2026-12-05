@@ -2,6 +2,16 @@
 
 A portfolio of agentic AI, NLP, machine learning and reinforcement learning projects.
 
+## About me
+
+I'm looking for **ML / AI engineering roles**, especially in NLP and agentic AI. This repository collects my work, from fine-tuning transformer models to an autonomous agent built on the Claude API.
+
+**Skills:** Python · PyTorch · TensorFlow / Keras · Hugging Face Transformers · scikit-learn · pandas · LLM agents (Anthropic SDK) · reinforcement learning (OpenAI Gym)
+
+**Where to start:** the [trading agent](my_personal_agentic_ai/) for agentic AI and LLM engineering, then the [question-answering capstone](01_NLP_Question_Answering/bert_qa_tuning.ipynb) for model fine-tuning.
+
+GitHub: [@fgbah](https://github.com/fgbah)
+
 ## ⭐ Featured: Personal Agentic AI Trading Agent
 
 **[`my_personal_agentic_ai/`](my_personal_agentic_ai/)**: an autonomous agent built on the Claude API that reviews its own stock trades and works out how to improve its strategy.
@@ -12,6 +22,15 @@ A portfolio of agentic AI, NLP, machine learning and reinforcement learning proj
 - **Saves API cost.** It scores each trade idea from 1 to 10 and skips weak technical signals before calling Claude. Position sizing adjusts to the market regime.
 
 Tech: Python, Anthropic SDK (Claude), structured JSON outputs. `agent.py` is the sanitized core agent; the memory, market-regime and config modules it imports are not included in this repo.
+
+## Highlight: question answering over a teacher's guide (capstone)
+
+**[`01_NLP_Question_Answering/bert_qa_tuning.ipynb`](01_NLP_Question_Answering/bert_qa_tuning.ipynb)**: I fine-tuned DistilBERT to answer "How to …?" questions built from the skills in a grade-5 teacher's guide, finding the answer span in the guide's content.
+
+- Over successive training runs, evaluation accuracy rose from **52% to 95%** on 160 validation examples, scoring the predicted start and end of each answer separately.
+- The chart below is from the final run. It compares the predicted answer spans (top) with the actual ones (middle) for each example; in the combined view (bottom) they almost always line up.
+
+![Predicted vs actual answer spans for the fine-tuned DistilBERT model](docs/images/qa_predicted_vs_actual.png)
 
 ## All projects
 
