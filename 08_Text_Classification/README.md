@@ -123,7 +123,7 @@ The model includes evaluation metrics:
 
 ## License
 
-This project is part of the KG_projects repository.
+This project is part of the ai-engineering-portfolio repository.
 
 ## Author
 
