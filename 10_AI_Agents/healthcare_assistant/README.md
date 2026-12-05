@@ -1,6 +1,6 @@
 # Agentic Healthcare Assistant
 
-A virtual medical assistant built as a generative AI capstone project. One LangChain agent plans a multi-step request, chooses which tools to call, remembers patient context across the conversation, and shows its reasoning live in a Streamlit dashboard.
+A virtual medical assistant built as a capstone for the [Applied Generative AI Specialization](../../certifications/) (Purdue University Online, delivered by Simplilearn). One LangChain agent plans a multi-step request, chooses which tools to call, remembers patient context across the conversation, and shows its reasoning live in a Streamlit dashboard.
 
 **Example request:** *"My 70-year-old father has chronic kidney disease. I want to book a nephrologist for him. Also, can you summarize latest treatment methods?"*
 
