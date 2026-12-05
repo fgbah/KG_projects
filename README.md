@@ -55,7 +55,7 @@ Tech: Python, Anthropic SDK (Claude), structured JSON outputs. `agent.py` is the
 | [`06_Reinforcement_Learning/`](06_Reinforcement_Learning/) | A Pong-playing agent trained with deep Q-learning (DQN) on OpenAI Gym |
 | [`07_Utilities_Configuration/`](07_Utilities_Configuration/) | Small helper, tutorial and Streamlit template notebooks |
 | [`08_Text_Classification/`](08_Text_Classification/) | TextCNN sentence classifier in TensorFlow |
-| [`09_Generative_AI/`](09_Generative_AI/) | Parameter-efficient fine-tuning of BERT with LoRA, and CLIP zero-shot image classification |
+| [`09_Generative_AI/`](09_Generative_AI/) | LoRA fine-tuning of BERT for sentiment (74.5% held-out accuracy training 0.27% of the weights), and CLIP zero-shot image classification |
 | [`10_AI_Agents/`](10_AI_Agents/) | Multi-agent GTM planner (n8n + CrewAI + MCP), healthcare assistant, InsightForge BI |
 | [`certifications/`](certifications/) | Certificates in agentic and generative AI |
 
