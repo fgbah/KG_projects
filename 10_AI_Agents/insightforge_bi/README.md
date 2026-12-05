@@ -1,6 +1,6 @@
 # InsightForge: Business Intelligence Assistant
 
-A BI assistant built as a generative AI capstone project. It combines **Pandas for exact numbers** with **an LLM for strategy**, because LLMs are unreliable at arithmetic: the numbers are computed in code and the model only interprets them.
+A BI assistant built as a capstone for the [Applied Generative AI Specialization](../../certifications/) (Purdue University Online, delivered by Simplilearn). It combines **Pandas for exact numbers** with **an LLM for strategy**, because LLMs are unreliable at arithmetic: the numbers are computed in code and the model only interprets them.
 
 ## How it works
 
