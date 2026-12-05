@@ -32,6 +32,8 @@ Tech: Python, Anthropic SDK (Claude), structured JSON outputs. `agent.py` is the
 | [Multi-agent GTM planner](10_AI_Agents/gtm_multi_agent/) | Four agents (Head Planner, Research, Analyst, Strategy) research a market and write a cited go-to-market plan. Built in both **n8n** and **CrewAI** on one shared **MCP** research server, with 28 automated tests. | CrewAI Flows, n8n, MCP, SerpAPI, Google Docs API |
 | [Healthcare assistant](10_AI_Agents/healthcare_assistant/) | A tool-calling agent that checks patient history, books a specialist and summarizes treatments, with memory and a live reasoning log. | LangChain, FAISS RAG, Streamlit |
 | [InsightForge BI](10_AI_Agents/insightforge_bi/) | Pandas computes exact business metrics and an LLM turns them into strategy, alongside a BI dashboard. | LangChain Pandas agent, FAISS, Plotly |
+| [Banking support multi-agent](10_AI_Agents/banking_support_multi_agent/) | A LangGraph classifier routes customer messages to a feedback agent or a query agent, which open and look up tickets in SQLite, with LLMOps evaluation and a trace log. | LangGraph, LangChain, SQLite, sentence-transformers, Streamlit |
+| [Cashflow agent ecosystem](10_AI_Agents/cashflow_agent_ecosystem/) | A small-business cashflow agent: hybrid retrieval, server-side LLM calls with a deterministic fallback, evaluation, feedback and audit logging behind a dashboard, plus a LoRA fine-tuning script. Runs without an API key. | Python standard library, SQLite, OpenAI-compatible API, LoRA |
 
 ## Highlight: question answering over a teacher's guide (capstone)
 
@@ -55,7 +57,8 @@ Across the four training runs saved in the notebook, validation accuracy rose fr
 | [`07_Utilities_Configuration/`](07_Utilities_Configuration/) | Small helper, tutorial and Streamlit template notebooks |
 | [`08_Text_Classification/`](08_Text_Classification/) | TextCNN sentence classifier in TensorFlow |
 | [`09_Generative_AI/`](09_Generative_AI/) | LoRA fine-tuning of BERT for sentiment (74.5% held-out accuracy training 0.27% of the weights), and CLIP zero-shot image classification |
-| [`10_AI_Agents/`](10_AI_Agents/) | Multi-agent GTM planner (n8n + CrewAI + MCP), healthcare assistant, InsightForge BI |
+| [`10_AI_Agents/`](10_AI_Agents/) | Multi-agent GTM planner (n8n + CrewAI + MCP), healthcare assistant, InsightForge BI, banking support multi-agent (LangGraph), cashflow agent ecosystem |
+| [`11_Data_Engineering/`](11_Data_Engineering/) | Man of the Match Ledger: a multi-source ingestion agent, SQLite with an audit log, JSON export and a static website |
 | [`certifications/`](certifications/) | Certificates in agentic and generative AI |
 
 Each folder has its own README describing its files.

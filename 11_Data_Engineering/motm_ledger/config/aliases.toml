@@ -1,0 +1,44 @@
+# Name aliases. Keys and values are compared after normalisation
+# (lowercase, accents removed, punctuation dropped), so write them naturally.
+#
+# Different sources spell clubs and players differently. If a report cannot be
+# matched to a fixture, the run log says "unmatched report"; add an alias here.
+
+[teams]
+"Man United" = "Manchester United"
+"Man Utd" = "Manchester United"
+"Man City" = "Manchester City"
+"Spurs" = "Tottenham Hotspur"
+"Tottenham" = "Tottenham Hotspur"
+"Wolves" = "Wolverhampton Wanderers"
+"Newcastle" = "Newcastle United"
+"Brighton" = "Brighton and Hove Albion"
+"Brighton & Hove Albion" = "Brighton and Hove Albion"
+"Nott'm Forest" = "Nottingham Forest"
+"West Ham" = "West Ham United"
+"Leeds" = "Leeds United"
+"Atletico Madrid" = "Atletico de Madrid"
+"Club Atletico de Madrid" = "Atletico de Madrid"
+"Athletic Bilbao" = "Athletic Club"
+"Betis" = "Real Betis"
+"Bayer Leverkusen" = "Bayer 04 Leverkusen"
+"Borussia Monchengladbach" = "Borussia M'gladbach"
+"Gladbach" = "Borussia M'gladbach"
+"Bayern" = "Bayern Munich"
+"FC Bayern Munchen" = "Bayern Munich"
+"Eintracht Frankfurt" = "Eintracht Frankfurt"
+"Koln" = "1. FC Koln"
+"Inter" = "Inter Milan"
+"Internazionale" = "Inter Milan"
+"FC Internazionale Milano" = "Inter Milan"
+"Milan" = "AC Milan"
+"Roma" = "AS Roma"
+"PSG" = "Paris Saint-Germain"
+"Paris SG" = "Paris Saint-Germain"
+"Marseille" = "Olympique de Marseille"
+"Olympique Marseille" = "Olympique de Marseille"
+"Lyon" = "Olympique Lyonnais"
+"Monaco" = "AS Monaco"
+
+[players]
+# "Vini Jr" = "Vinicius Junior"

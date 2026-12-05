@@ -1,0 +1,8 @@
+#!/usr/bin/env python3
+"""Convenience launcher for the local cashflow dashboard and API."""
+from pathlib import Path
+import runpy
+
+
+if __name__ == "__main__":
+    runpy.run_path(str(Path(__file__).with_name("server.py")), run_name="__main__")
