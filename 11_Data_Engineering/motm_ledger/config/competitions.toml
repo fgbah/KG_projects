@@ -1,0 +1,236 @@
+# Competition registry.
+#
+# Add, remove or disable competitions here; no code changes are needed.
+# Each [[competition]] block becomes a row on the website. Only blocks with
+# enabled = true are collected.
+#
+#   id            URL-safe, unique, never reused (appears in match ids / links)
+#   kind          league | uefa | fifa          (used for grouping on the site)
+#   gender        men | women
+#   season_style  split    -> season spans two calendar years (2025-26)
+#                 calendar -> single-year tournament (2026)
+#   season_start_month  first month of a "split" season (leagues: 7 or 8 -> use 7
+#                 so that July friendlies/qualifiers roll into the new season)
+#   providers     codes each fixture/award source uses for this competition.
+#                 Keys match the [[source]] id in sources.toml (dashes -> underscores).
+#
+# NOTE: which competitions a source actually covers depends on its plan/licence.
+# football-data.org's free tier, for example, does not include every UEFA
+# competition. Competitions without a provider code are skipped by that source
+# (the run log says so), and can still receive awards from the curated CSV.
+
+[[competition]]
+id = "premier-league"
+name = "Premier League"
+short = "EPL"
+country = "England"
+kind = "league"
+gender = "men"
+season_style = "split"
+season_start_month = 7
+enabled = true
+providers = { football_data = "PL", api_football = 39 }
+
+[[competition]]
+id = "la-liga"
+name = "La Liga"
+short = "LAL"
+country = "Spain"
+kind = "league"
+gender = "men"
+season_style = "split"
+season_start_month = 7
+enabled = true
+providers = { football_data = "PD", api_football = 140 }
+
+[[competition]]
+id = "bundesliga"
+name = "Bundesliga"
+short = "BUN"
+country = "Germany"
+kind = "league"
+gender = "men"
+season_style = "split"
+season_start_month = 7
+enabled = true
+providers = { football_data = "BL1", api_football = 78 }
+
+[[competition]]
+id = "serie-a"
+name = "Serie A"
+short = "SEA"
+country = "Italy"
+kind = "league"
+gender = "men"
+season_style = "split"
+season_start_month = 7
+enabled = true
+providers = { football_data = "SA", api_football = 135 }
+
+[[competition]]
+id = "ligue-1"
+name = "Ligue 1"
+short = "LI1"
+country = "France"
+kind = "league"
+gender = "men"
+season_style = "split"
+season_start_month = 7
+enabled = true
+providers = { football_data = "FL1", api_football = 61 }
+
+[[competition]]
+id = "mls"
+name = "Major League Soccer"
+short = "MLS"
+country = "United States"
+kind = "league"
+gender = "men"
+season_style = "calendar"
+enabled = true
+providers = { api_football = 253 }
+
+[[competition]]
+id = "saudi-pro-league"
+name = "Saudi Pro League"
+short = "SPL"
+country = "Saudi Arabia"
+kind = "league"
+gender = "men"
+season_style = "split"
+season_start_month = 7
+enabled = true
+providers = { api_football = 307 }
+
+# ---- UEFA ----------------------------------------------------------------
+
+[[competition]]
+id = "champions-league"
+name = "UEFA Champions League"
+short = "UCL"
+country = "Europe"
+kind = "uefa"
+gender = "men"
+season_style = "split"
+season_start_month = 7
+enabled = true
+providers = { football_data = "CL", api_football = 2 }
+
+[[competition]]
+id = "europa-league"
+name = "UEFA Europa League"
+short = "UEL"
+country = "Europe"
+kind = "uefa"
+gender = "men"
+season_style = "split"
+season_start_month = 7
+enabled = true
+providers = {}
+
+[[competition]]
+id = "conference-league"
+name = "UEFA Conference League"
+short = "UECL"
+country = "Europe"
+kind = "uefa"
+gender = "men"
+season_style = "split"
+season_start_month = 7
+enabled = true
+providers = {}
+
+[[competition]]
+id = "euro"
+name = "UEFA European Championship"
+short = "EURO"
+country = "Europe"
+kind = "uefa"
+gender = "men"
+season_style = "calendar"
+enabled = true
+providers = { football_data = "EC", api_football = 4 }
+
+[[competition]]
+id = "nations-league"
+name = "UEFA Nations League"
+short = "UNL"
+country = "Europe"
+kind = "uefa"
+gender = "men"
+season_style = "split"
+season_start_month = 7
+enabled = true
+providers = {}
+
+# ---- FIFA ----------------------------------------------------------------
+
+[[competition]]
+id = "world-cup"
+name = "FIFA World Cup"
+short = "WC"
+country = "World"
+kind = "fifa"
+gender = "men"
+season_style = "calendar"
+enabled = true
+providers = { football_data = "WC", api_football = 1 }
+
+[[competition]]
+id = "afcon"
+name = "Africa Cup of Nations"
+short = "AFCON"
+country = "Africa"
+kind = "fifa"
+gender = "men"
+season_style = "calendar"
+enabled = true
+providers = { api_football = 6 }
+
+[[competition]]
+id = "club-world-cup"
+name = "FIFA Club World Cup"
+short = "CWC"
+country = "World"
+kind = "fifa"
+gender = "men"
+season_style = "calendar"
+enabled = true
+providers = {}
+
+# ---- Women's competitions (defined, switched off) -------------------------
+# Flip enabled to true and supply a source that covers them.
+
+[[competition]]
+id = "uwcl"
+name = "UEFA Women's Champions League"
+short = "UWCL"
+country = "Europe"
+kind = "uefa"
+gender = "women"
+season_style = "split"
+season_start_month = 7
+enabled = false
+providers = {}
+
+[[competition]]
+id = "womens-world-cup"
+name = "FIFA Women's World Cup"
+short = "WWC"
+country = "World"
+kind = "fifa"
+gender = "women"
+season_style = "calendar"
+enabled = false
+providers = {}
+
+[[competition]]
+id = "womens-euro"
+name = "UEFA Women's Euro"
+short = "WEURO"
+country = "Europe"
+kind = "uefa"
+gender = "women"
+season_style = "calendar"
+enabled = false
+providers = {}

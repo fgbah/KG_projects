@@ -1,0 +1,113 @@
+# Data sources and collection settings.
+#
+# Sources are independent of the website and of each other. To add a source:
+# write an adapter in ingest/adapters/, register it in ingest/adapters/__init__.py,
+# and add a [[source]] block here. See README.md "Adding a source".
+#
+# tier (how much a single report from this source is trusted):
+#   1 = official: the competition, governing body or a club
+#   2 = trusted data provider with a licence/terms that allow this use
+#   3 = curated / community entry (needs a second agreeing source to be "verified")
+
+[settings]
+# Identify yourself. Many sites require a contact in the User-Agent. CHANGE THIS.
+user_agent = "MotmTracker/1.0 (+https://example.invalid/contact; set-me@example.invalid)"
+http_timeout_seconds = 20
+http_max_retries = 4            # per request, exponential backoff with jitter
+http_backoff_seconds = 2.0
+# A site is "stale" in the UI when the last fully successful update is older than this.
+stale_after_hours = 36
+# Seasons to look at per run: the current one plus this many previous ones.
+# 1 is enough for "year to date" (January-May belongs to last season).
+previous_seasons = 1
+# Circuit breaker: after repeated failures a source is skipped for
+# min(failure_backoff_minutes * 2^(failures-1), failure_backoff_max_minutes).
+failure_backoff_minutes = 10
+failure_backoff_max_minutes = 720
+
+[verification]
+# A single report from a source with tier <= this value (and a source URL) is "verified".
+# Otherwise two distinct agreeing sources are required.
+single_source_max_tier = 2
+
+[[source]]
+id = "football-data"
+adapter = "football_data"
+role = "fixtures"                # fixtures: matches and scores only (no awards)
+tier = 2
+enabled = true
+base_url = "https://api.football-data.org/v4"
+api_key_env = "FOOTBALL_DATA_API_KEY"   # free key: https://www.football-data.org/client/register
+min_interval_seconds = 6.5       # free tier allows 10 requests/minute
+kind = "api"                     # api: documented API, robots.txt not applied
+
+[[source]]
+id = "curated-csv"
+adapter = "csv_awards"
+role = "awards"
+tier = 3                         # default; a row may set its own tier column
+enabled = true
+path = "data/curated/awards.csv"
+kind = "file"
+
+# Generic adapter for a licensed provider whose JSON API exposes a
+# player-of-the-match field. Disabled until you fill it in; the mapping below is an
+# example of the shape, not a real endpoint.
+[[source]]
+id = "provider-json"
+adapter = "json_awards"
+role = "awards"
+tier = 2
+enabled = false
+kind = "api"
+min_interval_seconds = 2.0
+url_template = "https://api.example.invalid/v1/competitions/{code}/matches?season={season_start}"
+code_key = "provider_json"      # which key under providers = {...} supplies {code}
+api_key_env = "PROVIDER_JSON_API_KEY"
+auth_header = "Authorization"   # header name; value is "Bearer <key>"
+results_path = "data.matches"   # dotted path to the list of matches
+source_name = "Example Provider"
+authoritative = false           # true: reports missing from a full fetch are withdrawn
+[source.fields]                 # dotted paths inside each match object
+date = "kickoff"
+home = "home.name"
+away = "away.name"
+player = "player_of_the_match.name"
+team = "player_of_the_match.team"
+award_name = "player_of_the_match.award"
+url = "links.match_report"
+home_score = "score.home"
+away_score = "score.away"
+
+# Ratings are stored separately from award reports. Different providers use
+# different scales/algorithms, so the site displays each source on its own.
+[[source]]
+id = "curated-ratings"
+adapter = "csv_ratings"
+role = "ratings"
+tier = 3
+enabled = true
+kind = "file"
+path = "data/curated/ratings.csv"
+scale_min = 0
+scale_max = 10
+
+# API-Football supplies its own match-level 0–10 ratings. This is disabled by
+# default: create a free API key, check competition coverage and confirm that
+# your intended use/publication is allowed before enabling it.
+[[source]]
+id = "api-football-ratings"
+adapter = "api_football_ratings"
+role = "ratings"
+tier = 2
+enabled = false
+kind = "api"
+source_name = "API-Football"
+source_url = "https://www.api-football.com/"
+base_url = "https://v3.football.api-sports.io"
+api_key_env = "API_FOOTBALL_KEY"
+min_interval_seconds = 6.5
+max_requests_per_run = 80
+manual_only = true
+date_from = "2025-08-03"
+date_to = "2026-07-19"

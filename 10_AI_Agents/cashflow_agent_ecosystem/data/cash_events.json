@@ -1,0 +1,19 @@
+{
+  "tenant": "juniper-grain",
+  "as_of": "2026-10-16",
+  "opening_cash": 48260,
+  "reserve_floor": 20000,
+  "currency": "USD",
+  "events": [
+    {"id":"fixture-flour-298","date":"2026-10-18","direction":"out","amount":4280,"category":"ingredients","description":"Flour & Field Co. · INV-298","status":"scheduled"},
+    {"id":"fixture-payroll-1020","date":"2026-10-20","direction":"out","amount":9700,"category":"payroll","description":"Payroll · Oct 20","status":"scheduled"},
+    {"id":"fixture-wholesale-1022","date":"2026-10-22","direction":"in","amount":18000,"category":"receivable","description":"Wholesale customer invoices · batch 1022","status":"expected"},
+    {"id":"fixture-westside-1071","date":"2026-10-24","direction":"out","amount":3200,"category":"supplier","description":"Westside Cafe · scheduled credit","status":"scheduled"},
+    {"id":"fixture-cascade-410","date":"2026-10-25","direction":"out","amount":12400,"category":"equipment","description":"Cascade Equipment · EQ-410 oven installment","status":"scheduled"},
+    {"id":"fixture-rent-1027","date":"2026-10-27","direction":"out","amount":4740,"category":"rent_and_utilities","description":"Rent and utilities · October","status":"scheduled"},
+    {"id":"fixture-redwood-1042","date":"2026-10-29","direction":"in","amount":8600,"category":"receivable","description":"Redwood Market · INV-1042","status":"expected"},
+    {"id":"fixture-supplies-1031","date":"2026-10-31","direction":"out","amount":2830,"category":"ingredients","description":"Ingredient replenishment · weekly order","status":"scheduled"},
+    {"id":"fixture-wholesale-1103","date":"2026-11-03","direction":"in","amount":10200,"category":"receivable","description":"Wholesale customer invoices · batch 1103","status":"expected"},
+    {"id":"fixture-tax-1106","date":"2026-11-06","direction":"out","amount":5000,"category":"taxes","description":"Quarterly estimated tax","status":"scheduled"}
+  ]
+}

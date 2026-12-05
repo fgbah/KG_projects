@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+cashflow.db
+training/cashflow_train.jsonl
+training/adapter/
+.env

@@ -1,0 +1,7 @@
+[
+  {"id":"reserve-policy-recall","query":"What is Juniper's minimum cash reserve?","filters":{"types":["policy"]},"expected_ids":["policy-reserve"]},
+  {"id":"equipment-grace-terms","query":"Can I move the Cascade oven payment beyond October 25?","filters":{"types":["contract","policy"]},"expected_ids":["contract-cascade"]},
+  {"id":"redwood-early-payment","query":"Can Redwood pay invoice 1042 early and what discount is allowed?","filters":{"types":["payment_history","policy"]},"expected_ids":["history-redwood","policy-discount"]},
+  {"id":"payroll-estimate","query":"How much payroll cash leaves on October 20?","filters":{"types":["forecast"]},"expected_ids":["forecast-payroll"]},
+  {"id":"tenant-filter","query":"What are the late payment patterns?","filters":{"types":["payment_history"]},"expected_ids":["customer-westside","history-redwood"]}
+]
