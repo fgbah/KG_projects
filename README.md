@@ -1,4 +1,4 @@
-# KG_projects
+# AI Engineering Portfolio
 
 A portfolio of agentic AI, NLP, machine learning and reinforcement learning projects.
 
