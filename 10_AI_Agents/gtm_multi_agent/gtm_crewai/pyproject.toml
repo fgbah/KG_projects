@@ -1,0 +1,22 @@
+[project]
+name = "gtm-crewai"
+version = "0.1.0"
+description = "CrewAI implementation of the Multi-Agent Market Research & GTM Planning capstone (Head Planner, Research, Analyst, Strategy agents; MCP + SerpAPI tools; Google Docs/PDF export)."
+requires-python = ">=3.12"
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "crewai>=1.15.23",
+    "crewai-tools[mcp]>=1.15.23",
+    "google-api-python-client>=2.201.0",
+    "google-auth>=2.59.1",
+    "markdown>=3.11",
+    "python-dotenv>=1.2.3",
+    "requests>=2.34.2",
+    "serpapi>=1.1.2",
+    "streamlit>=1.64.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]

@@ -1,0 +1,9 @@
+langchain==0.3.30
+langchain-openai==0.3.35
+langchain-community==0.3.31
+langchain-experimental==0.3.4
+faiss-cpu==1.16.1
+pandas
+plotly
+streamlit==1.68.0
+tabulate

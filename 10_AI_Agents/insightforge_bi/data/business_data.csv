@@ -1,0 +1,13 @@
+Date,Region,Product,Sales,Quantity,Customer_Age,Segment,Profit_Margin
+2023-01-15,North,Electronics,25000,50,34,Professional,0.15
+2023-02-10,South,Furniture,12000,30,45,Home Owner,0.12
+2023-03-05,East,Electronics,31000,60,28,Gen Z,0.18
+2023-04-20,West,Appliances,18000,25,52,Retired,0.10
+2023-05-12,North,Furniture,22000,45,39,Professional,0.14
+2023-06-18,South,Electronics,27000,55,31,Professional,0.16
+2023-07-22,East,Appliances,15000,20,41,Home Owner,0.11
+2023-08-30,West,Electronics,35000,70,25,Gen Z,0.20
+2023-09-14,North,Appliances,19000,30,48,Home Owner,0.13
+2023-10-05,South,Furniture,24000,50,36,Professional,0.15
+2023-11-11,East,Electronics,29000,58,29,Gen Z,0.17
+2023-12-20,West,Furniture,21000,40,55,Retired,0.12

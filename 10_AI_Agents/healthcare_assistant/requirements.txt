@@ -1,0 +1,6 @@
+langchain==0.3.30
+langchain-openai==0.3.35
+langchain-community==0.3.31
+langchain-text-splitters==0.3.11
+faiss-cpu==1.16.1
+streamlit==1.68.0

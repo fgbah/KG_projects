@@ -1,0 +1,906 @@
+{
+  "id": "tZDtiMtPZr2emC27",
+  "name": "GTM Multi-Agent Market Research & Planning",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "8c28aaf1-d28f-48bb-9b04-011d35ce9244",
+      "name": "When clicking \u2018Execute workflow\u2019",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1000,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "edf950e1-9492-4378-8662-2ca7e77c2ac6",
+              "name": "product_name",
+              "type": "string",
+              "value": "Otter.ai Competitor"
+            },
+            {
+              "id": "ab96155a-134c-4c3a-a5e2-8e1e751dc495",
+              "name": "product_description",
+              "type": "string",
+              "value": "An AI meeting assistant that joins sales calls, transcribes them, and auto-generates CRM-ready summaries and action items."
+            },
+            {
+              "id": "c0b4b78f-be5b-4a62-8a5f-0fe497632140",
+              "name": "target_market",
+              "type": "string",
+              "value": "B2B SaaS sales teams, 50-500 employees"
+            },
+            {
+              "id": "8922ff41-5835-4b27-ba24-1f83f8535ee3",
+              "name": "competitor_domains",
+              "type": "string",
+              "value": "otter.ai,fireflies.ai,fathom.video"
+            },
+            {
+              "id": "01789925-9abf-48dd-8f9d-f79fa5b677e9",
+              "name": "budget_usd",
+              "type": "number",
+              "value": 1.0
+            },
+            {
+              "id": "35aa001b-a226-4470-8d51-b39b83cc1ebf",
+              "name": "mcp_url",
+              "type": "string",
+              "value": "http://127.0.0.1:8811/mcp"
+            },
+            {
+              "id": "bacad24c-1888-4177-9116-cb6a76dc966a",
+              "name": "run_id",
+              "type": "string",
+              "value": "={{ $now.format('yyyyLLdd-HHmmss') }}"
+            },
+            {
+              "id": "08791299-73d1-40ae-a160-93c6a0ab413e",
+              "name": "started_at",
+              "type": "string",
+              "value": "={{ $now.toISO() }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7a4c6bfd-2bba-44a7-85e2-9c42dd749255",
+      "name": "Set Brief",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -820,
+        280
+      ],
+      "notes": "Edit these fields (or wire a Form Trigger in front of this node) to brief a new run."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Set Brief').item.json.mcp_url }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json, text/event-stream"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({jsonrpc:'2.0', id:1, method:'tools/call', params:{name:'register_official_domains', arguments:{ domains: $json.competitor_domains.split(',').map(s => s.trim()) } } } ) }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "f879cdcf-4ad2-46cf-b728-acdbd4fbe2b7",
+      "name": "Register Official Domains",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -620,
+        280
+      ],
+      "retryOnFail": true,
+      "maxTries": 4,
+      "waitBetweenTries": 2000,
+      "notes": "Seeds competitor domains as 'primary' sources before research starts."
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Decompose this GTM research brief into 6 to 10 specific, researchable questions covering the market, each named competitor, and buyer needs. Return ONLY a JSON array of question strings (no markdown fences, no commentary).\n\nProduct: {{ $('Set Brief').item.json.product_name }}\nDescription: {{ $('Set Brief').item.json.product_description }}\nTarget market: {{ $('Set Brief').item.json.target_market }}\nKnown competitors: {{ $('Set Brief').item.json.competitor_domains }}",
+        "options": {
+          "systemMessage": "You are the Head Planner: you orchestrate a Research, Analyst and Strategy agent and later assemble/validate their output into the final GTM document. Right now, only decompose the brief into a focused research question list. Respond with raw JSON only."
+        }
+      },
+      "id": "6c0b0eb2-4fd8-4297-822c-7f7aad2f49fc",
+      "name": "Head Planner",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -420,
+        280
+      ],
+      "notes": "Needs an OpenAI credential on its 'Head Planner Model' sub-node after import."
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "id": "1bbc41e1-6d2d-47d3-9e4a-456b2dfd469b",
+      "name": "Head Planner Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -420,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Research these questions using your tools. Return ONLY a JSON array: [{\"question\": str, \"answer\": str, \"evidence_ids\": [\"E-xxxxxx\", ...], \"status\": \"answered\"|\"insufficient_evidence\"}]. Every evidence_ids entry MUST be a real ID returned by web_search or fetch_page -- never invent URLs or IDs. If you cannot find a reliable answer, set status to \"insufficient_evidence\".\n\nQuestions:\n{{ $json.output || $json.text || JSON.stringify($json) }}",
+        "options": {
+          "systemMessage": "You are the Research Agent (the 'finder'). Use web_search to find sources and fetch_page to pull specific details (e.g. pricing). Prefer primary (vendor) and top-tier sources. Cite only real evidence IDs. Output raw JSON only, no commentary."
+        }
+      },
+      "id": "96bd58fb-6832-46b1-876c-f8c9b3fd3293",
+      "name": "Research Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -220,
+        280
+      ],
+      "notes": "Tool nodes below need SerpAPI credential (SerpAPI sub-node) after import. MCP sub-node needs none (server has no auth)."
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "id": "18d6e939-a3e2-4c31-bdf5-47891ea353a8",
+      "name": "Research Agent Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -260,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "none",
+        "serverTransport": "httpStreamable",
+        "endpointUrl": "={{ $('Set Brief').item.json.mcp_url }}",
+        "include": "selected",
+        "includeTools": [
+          "web_search",
+          "fetch_page",
+          "get_evidence"
+        ],
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "445a3702-6c6d-44a5-80ae-e5c209cc9aee",
+      "name": "MCP Research Tools",
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.2,
+      "position": [
+        -340,
+        650
+      ],
+      "notes": "Test standalone: curl -X POST http://127.0.0.1:8811/mcp -d '{...tools/call web_search...}'"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "b5825202-d528-4031-b7f8-92c950d546bf",
+      "name": "SerpAPI",
+      "type": "@n8n/n8n-nodes-langchain.toolSerpApi",
+      "typeVersion": 1,
+      "position": [
+        -180,
+        650
+      ],
+      "notes": "Deprecated-but-functional n8n node; needs a SerpApi credential after import."
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json.output || $input.first().json.text || '';\nlet findings = [];\ntry {\n  const cleaned = raw.replace(/```json|```/g, '').trim();\n  const start = cleaned.indexOf('[');\n  const end = cleaned.lastIndexOf(']');\n  findings = JSON.parse(start >= 0 ? cleaned.slice(start, end + 1) : cleaned);\n  if (!Array.isArray(findings)) findings = [findings];\n} catch (e) {\n  findings = [{question: 'unparsed', answer: raw, evidence_ids: [], status: 'insufficient_evidence'}];\n}\nconst answered = findings.filter(f => f.answer && (f.evidence_ids || []).length && f.status !== 'insufficient_evidence').length;\nreturn [{json: {\n  findings,\n  findings_count: findings.length,\n  coverage_estimate: findings.length ? +(answered / findings.length).toFixed(3) : 0,\n}}];\n"
+      },
+      "id": "97b9a671-9157-4d6f-a695-a2842a390fe5",
+      "name": "Parse Research Findings",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -20,
+        280
+      ],
+      "notes": "Defensive JSON parse -- falls back to a single 'insufficient_evidence' row rather than failing the run."
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Using ONLY the findings below (reuse existing evidence IDs, never invent new ones), produce in Markdown: (1) a competitor comparison table, (2) a pricing matrix table, (3) a SWOT or 4P/7P qualitative synthesis. End every factual claim with its evidence ID like [E-abc123]; tag any necessary assumption as [Assumption] instead of inventing a citation.\n\nFindings (JSON):\n{{ JSON.stringify($json.findings) }}",
+        "options": {
+          "systemMessage": "You are the Analyst Agent (the 'sense-maker'). Turn raw findings into competitor tables, a pricing matrix, and a qualitative synthesis. You may use fetch_page or get_evidence to double-check a specific figure, but never invent facts or sources. Output Markdown only."
+        }
+      },
+      "id": "1f958e5d-1513-479c-a0ad-e2635e136047",
+      "name": "Analyst Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        180,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "id": "86ff8b3e-ea5a-4039-9d70-d4641b72fbcd",
+      "name": "Analyst Agent Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        140,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "none",
+        "serverTransport": "httpStreamable",
+        "endpointUrl": "={{ $('Set Brief').item.json.mcp_url }}",
+        "include": "selected",
+        "includeTools": [
+          "fetch_page",
+          "get_evidence"
+        ],
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "dc39a7b8-2c80-4e00-b5bc-2fac1d9e6292",
+      "name": "MCP Evidence Tools (Analyst)",
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.2,
+      "position": [
+        260,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Using ONLY the competitor analysis below plus this brief, draft a structured GTM plan in Markdown with these sections: ICPs, Value Proposition, Messaging, Channels, Launch Plan (30-60-90 days). Reuse the analyst's evidence IDs like [E-abc123] for facts you restate; tag every new strategic recommendation as [Assumption] rather than inventing a citation.\n\nBrief: {{ $('Set Brief').item.json.product_name }} \u2014 {{ $('Set Brief').item.json.product_description }} targeting {{ $('Set Brief').item.json.target_market }}.\n\nCompetitor analysis (Markdown):\n{{ $json.output || $json.text }}",
+        "options": {
+          "systemMessage": "You are the Strategy Agent (the 'planner'). Turn the analyst's synthesis into a concrete, feasible, differentiated GTM plan. Reuse cited facts; tag new recommendations [Assumption]. Output Markdown only."
+        }
+      },
+      "id": "7100c40f-ba03-4f5e-aded-b572faac5100",
+      "name": "Strategy Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        380,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {
+          "temperature": 0.4
+        }
+      },
+      "id": "08c6856b-2b39-4c2c-8273-f02b3533a445",
+      "name": "Strategy Agent Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        340,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "none",
+        "serverTransport": "httpStreamable",
+        "endpointUrl": "={{ $('Set Brief').item.json.mcp_url }}",
+        "include": "selected",
+        "includeTools": [
+          "get_evidence"
+        ],
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "89ffa7a9-6231-461b-b419-6e36a9e4b446",
+      "name": "MCP Evidence Tools (Strategy)",
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.2,
+      "position": [
+        460,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const brief = $('Set Brief').item.json;\nconst analyst = $('Analyst Agent').item.json.output || $('Analyst Agent').item.json.text || '';\nconst strategy = $json.output || $json.text || '';\nconst title = `${brief.product_name} \u2014 GTM Plan`;\nconst markdown = `# ${title}\\n\\n_Target market: ${brief.target_market}_\\n\\n## Competitor Analysis\\n\\n${analyst}\\n\\n## GTM Plan\\n\\n${strategy}\\n`;\nreturn [{json: {title, markdown}}];\n"
+      },
+      "id": "ce39b964-bd1d-482e-9e15-ce60fd620fc9",
+      "name": "Assemble Draft",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        580,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Set Brief').item.json.mcp_url }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json, text/event-stream"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({jsonrpc:'2.0', id:2, method:'tools/call', params:{name:'finalize_document', arguments:{ title: $json.title, markdown: $json.markdown, run_id: $('Set Brief').item.json.run_id, formats: ['md','html','pdf'] } } } ) }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "48e1e69b-8a5d-427a-9442-56488ab964db",
+      "name": "Docs Writer: Finalize Document",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        780,
+        280
+      ],
+      "retryOnFail": true,
+      "maxTries": 4,
+      "waitBetweenTries": 2000,
+      "notes": "Validates citations, appends References table, writes md/html/pdf. Test with curl per the README."
+    },
+    {
+      "parameters": {
+        "jsCode": "const resp = $json.result.structuredContent;\nconst brief = $('Set Brief').item.json;\nconst parsed = $('Parse Research Findings').item.json;\nconst latencySec = (Date.now() - new Date(brief.started_at).getTime()) / 1000;\nconst v = resp.validation || {};\nconst coverage = parsed.coverage_estimate || 0;\nconst sourceQuality = v.pct_top_tier_or_primary || 0;\nconst brokenLinks = (v.broken_links || []).length;\nconst kpis = [\n  {kpi: 'Coverage', value: coverage, target: '>= 0.90', pass: coverage >= 0.90},\n  {kpi: 'Source quality', value: sourceQuality, target: '>= 0.80', pass: sourceQuality >= 0.80},\n  {kpi: 'Broken links', value: brokenLinks, target: '== 0', pass: brokenLinks === 0},\n  {kpi: 'Latency (s)', value: +latencySec.toFixed(1), target: '< 900', pass: latencySec < 900},\n];\nreturn [{json: {...resp, title: $('Assemble Draft').item.json.title, kpis, overall_pass: kpis.every(k => k.pass), latency_s: latencySec}}];\n"
+      },
+      "id": "3b2030b7-932b-498d-9695-dbb7e00283e7",
+      "name": "Compute KPIs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        980,
+        280
+      ],
+      "notes": "Reuses the SAME validation object the MCP server computed -- n8n doesn't re-implement citation/coverage logic."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "1d864292-526b-44b4-bb54-c36121983522",
+              "leftValue": "={{ $json.overall_pass }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "aa375205-6d92-4ab1-b33b-e83004991053",
+      "name": "If KPIs Pass",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1180,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Set Brief').item.json.mcp_url }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json, text/event-stream"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({jsonrpc:'2.0', id:3, method:'tools/call', params:{name:'publish_google_doc', arguments:{ title: $json.title, run_id: $('Set Brief').item.json.run_id, html_path: $json.files.html } } } ) }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "c4d368a4-5a8a-4776-a7cd-262cccb63733",
+      "name": "Publish Google Doc",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1380,
+        180
+      ],
+      "retryOnFail": true,
+      "maxTries": 4,
+      "waitBetweenTries": 2000,
+      "notes": "Needs GOOGLE_SERVICE_ACCOUNT_JSON set on the MCP server. Falls back to {ok:false} if not configured -- the run still has the local PDF from Finalize Document."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8601838d-4f92-49a7-bed8-685f4be8440e",
+              "name": "flag_reason",
+              "type": "string",
+              "value": "=KPI check failed -- see kpis field. Not published to Google Docs; local md/html/pdf still saved."
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5a07a38e-5a45-4967-a216-890ed5e61998",
+      "name": "Flag For Review",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1380,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Set Brief').item.json.mcp_url }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json, text/event-stream"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({jsonrpc:'2.0', id:4, method:'tools/call', params:{name:'save_run_report', arguments:{ run_id: $('Set Brief').item.json.run_id, report: $json } } } ) }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "c5076819-7dcb-410b-9747-cfaf4d735f04",
+      "name": "Save Run Report",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1620,
+        280
+      ],
+      "retryOnFail": true,
+      "maxTries": 4,
+      "waitBetweenTries": 2000,
+      "notes": "Writes run_report.json next to the generated documents and returns tool-call stats for this run."
+    },
+    {
+      "parameters": {},
+      "id": "109f6a8e-7f6d-427f-bca3-21fdf0e8eeb4",
+      "name": "Done",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1820,
+        280
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "c43a9bfe-9aaa-477e-bfd7-c87f9c7c9e27",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1000,
+        680
+      ],
+      "notes": "Fires when THIS workflow is set as another workflow's error workflow -- or its own, via Settings > Error Workflow, after import (a workflow can't reference its own not-yet-assigned ID at export time)."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Set Brief').item.json.mcp_url }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json, text/event-stream"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({jsonrpc:'2.0', id:99, method:'tools/call', params:{name:'save_run_report', arguments:{ run_id: ('error-' + Date.now()), report: { error: $json.execution?.error?.message || JSON.stringify($json), workflow: $json.workflow?.name || 'unknown' }  } } } ) }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "a33eefd1-1167-4822-9f94-e89d368350c5",
+      "name": "Log Error",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -800,
+        680
+      ],
+      "retryOnFail": true,
+      "maxTries": 4,
+      "waitBetweenTries": 2000,
+      "notes": "Persists the failure via the same save_run_report tool used for successful runs."
+    }
+  ],
+  "connections": {
+    "When clicking \u2018Execute workflow\u2019": {
+      "main": [
+        [
+          {
+            "node": "Set Brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Brief": {
+      "main": [
+        [
+          {
+            "node": "Register Official Domains",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Register Official Domains": {
+      "main": [
+        [
+          {
+            "node": "Head Planner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Head Planner Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Head Planner",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Head Planner": {
+      "main": [
+        [
+          {
+            "node": "Research Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Research Agent Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Research Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP Research Tools": {
+      "ai_tool": [
+        [
+          {
+            "node": "Research Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SerpAPI": {
+      "ai_tool": [
+        [
+          {
+            "node": "Research Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Research Agent": {
+      "main": [
+        [
+          {
+            "node": "Parse Research Findings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Research Findings": {
+      "main": [
+        [
+          {
+            "node": "Analyst Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyst Agent Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Analyst Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP Evidence Tools (Analyst)": {
+      "ai_tool": [
+        [
+          {
+            "node": "Analyst Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyst Agent": {
+      "main": [
+        [
+          {
+            "node": "Strategy Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Strategy Agent Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Strategy Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP Evidence Tools (Strategy)": {
+      "ai_tool": [
+        [
+          {
+            "node": "Strategy Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Strategy Agent": {
+      "main": [
+        [
+          {
+            "node": "Assemble Draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Assemble Draft": {
+      "main": [
+        [
+          {
+            "node": "Docs Writer: Finalize Document",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Docs Writer: Finalize Document": {
+      "main": [
+        [
+          {
+            "node": "Compute KPIs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compute KPIs": {
+      "main": [
+        [
+          {
+            "node": "If KPIs Pass",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If KPIs Pass": {
+      "main": [
+        [
+          {
+            "node": "Publish Google Doc",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Flag For Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publish Google Doc": {
+      "main": [
+        [
+          {
+            "node": "Save Run Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Flag For Review": {
+      "main": [
+        [
+          {
+            "node": "Save Run Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Run Report": {
+      "main": [
+        [
+          {
+            "node": "Done",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Log Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "200f3dd3-3976-44cc-a03f-45fedc247915",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
